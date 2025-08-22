@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Interview Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .details-summary {
+            list-style: none;
+        }
+        .details-summary::-webkit-details-marker {
+            display: none;
+        }
+        textarea {
+            resize: vertical;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Palette: Based on Idea Warehouse screenshots - Dark Blue, Light Blue, Orange -->
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#003366] mb-2">Comprehensive Interview Guide</h1>
+            <p class="text-lg text-[#FF9900] font-medium"><span id="candidate-name">Candidate</span> for CBO at Idea Warehouse</p>
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                <div class="text-left">
+                    <label for="candidate-select" class="block text-sm font-semibold text-[#003366] mb-1">Candidate</label>
+                    <select id="candidate-select" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] bg-white">
+                        <option value="Souradeep">Souradeep Bhattacharya</option>
+                        <option value="Vinit">Vinit Deshmukh</option>
+                    </select>
+                </div>
+                <div class="text-left">
+                    <label for="interviewer-select" class="block text-sm font-semibold text-[#003366] mb-1">Interviewer</label>
+                    <select id="interviewer-select" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] bg-white">
+                        <option value="Shri">Shri (Prathimesh)</option>
+                        <option value="Adesh">Adesh</option>
+                        <option value="Parul">Parul</option>
+                    </select>
+                </div>
+                <div class="text-left">
+                    <div class="bg-white rounded-md p-3 border">
+                        <p class="text-sm font-semibold text-[#003366] mb-1">Weightage</p>
+                        <p class="text-xs text-gray-700">Shri: 60% • Adesh: 30% • Parul: 10%</p>
+                        <div class="mt-2 text-xs text-[#0074D9] space-x-2">
+                            <a id="link-shri" class="underline cursor-pointer">Shri Link</a>
+                            <a id="link-adesh" class="underline cursor-pointer">Adesh Link</a>
+                            <a id="link-parul" class="underline cursor-pointer">Parul Link</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Scoreboard & Summary Sidebar -->
+            <aside class="md:col-span-1 bg-white rounded-lg shadow-lg p-6 sticky top-8 h-fit">
+                <h2 class="text-2xl font-bold text-[#003366] mb-4">Interview Scoreboard</h2>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <h3 class="font-bold text-[#0074D9] mb-2">People Leadership</h3>
+                        <div class="flex items-center justify-between">
+                            <p class="text-sm">Overall Score:</p>
+                            <span id="people-leadership-total" class="text-lg font-bold text-[#FF9900]">--</span>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <h3 class="font-bold text-[#0074D9] mb-2">Strategic Acumen</h3>
+                        <div class="flex items-center justify-between">
+                            <p class="text-sm">Overall Score:</p>
+                            <span id="strategic-acumen-total" class="text-lg font-bold text-[#FF9900]">--</span>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <h3 class="font-bold text-[#0074D9] mb-2">Operational Execution</h3>
+                        <div class="flex items-center justify-between">
+                            <p class="text-sm">Overall Score:</p>
+                            <span id="operational-execution-total" class="text-lg font-bold text-[#FF9900]">--</span>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-md p-4">
+                        <h3 class="font-bold text-[#0074D9] mb-2">Financial Stewardship</h3>
+                        <div class="flex items-center justify-between">
+                            <p class="text-sm">Overall Score:</p>
+                            <span id="financial-stewardship-total" class="text-lg font-bold text-[#FF9900]">--</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-gray-700 font-semibold text-lg">FINAL SCORE (current interviewer)</p>
+                    <p id="final-score" class="text-5xl font-extrabold text-[#003366]">--</p>
+                    <p class="text-gray-500 text-sm">Average of all sections</p>
+                </div>
+                <div class="mt-6 border-t pt-4">
+                    <p class="text-gray-700 font-semibold text-lg text-center">WEIGHTED FINAL (all interviewers)</p>
+                    <p id="weighted-final-score" class="text-4xl font-extrabold text-[#FF9900] text-center">--</p>
+                    <div class="mt-3 grid grid-cols-3 text-center text-sm text-gray-700">
+                        <div>
+                            <p class="font-semibold">Shri</p>
+                            <p id="final-shri">--</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Adesh</p>
+                            <p id="final-adesh">--</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Parul</p>
+                            <p id="final-parul">--</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Interview Guide Content -->
+            <main class="md:col-span-2 space-y-8">
+                <!-- Pre-Interview Checklist -->
+                <section class="bg-[#F0F8FF] rounded-lg shadow-lg p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-[#003366] mb-4">Pre-Interview Checklist</h2>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-center">
+                            <input type="checkbox" id="check-1" class="mr-2 h-4 w-4 text-[#FF9900] rounded focus:ring-[#0074D9]">
+                            <label for="check-1">Reviewed Candidate's CV</label>
+                        </li>
+                        <li class="flex items-center">
+                            <input type="checkbox" id="check-2" class="mr-2 h-4 w-4 text-[#FF9900] rounded focus:ring-[#0074D9]">
+                            <label for="check-2">Understood the CBO Job Description</label>
+                        </li>
+                        <li class="flex items-center">
+                            <input type="checkbox" id="check-3" class="mr-2 h-4 w-4 text-[#FF9900] rounded focus:ring-[#0074D9]">
+                            <label for="check-3">Prepared my own follow-up questions</label>
+                        </li>
+                        <li class="flex items-center">
+                            <input type="checkbox" id="check-4" class="mr-2 h-4 w-4 text-[#FF9900] rounded focus:ring-[#0074D9]">
+                            <label for="check-4">Confirmed interview logistics</label>
+                        </li>
+                    </ul>
+                </section>
+                
+                <!-- Section: People Leadership -->
+                <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-white bg-[#003366] p-4 rounded-lg mb-6 text-center">1. People Leadership</h2>
+                    <p class="text-gray-700 mb-6">These questions evaluate the candidate's ability to build and lead high-performing teams, particularly in a remote context.</p>
+
+                    <div class="space-y-6">
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                1. How do you define KPIs for a team and ensure they are aligned with overall business objectives?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Tests the ability to set measurable goals and connect individual contributions to the company's mission.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"KPIs should be cascaded from the top. For example, if the company's goal is to increase revenue by 50%, the sales team's KPI would be to increase new client acquisitions by 30%. I ensure alignment through transparent communication and regular check-ins."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q1-score">Your Score (1-10):</label>
+                                    <input type="number" id="q1-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="people-leadership">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q1-notes">Notes:</label>
+                                    <textarea id="q1-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                2. Tell us about your leadership style. How do you motivate a cross-functional team with different objectives?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Assesses emotional intelligence and ability to unify different departments behind a common goal.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"My style is collaborative and results-oriented. I believe in empowering my team with autonomy. I'd motivate them by celebrating collective successes and helping them see how their specific work impacts the larger mission."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q2-score">Your Score (1-10):</label>
+                                    <input type="number" id="q2-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="people-leadership">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q2-notes">Notes:</label>
+                                    <textarea id="q2-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                3. How do you approach hiring and building a high-performing team? What attributes do you look for beyond technical skills?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Checks judgment in hiring and ability to identify culture-fit candidates who are problem-solvers.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"I look for a growth mindset and comfort with ambiguity. I value a strong work ethic, accountability, and the ability to collaborate. In interviews, I use situational questions to see how they think and handle real-world challenges."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q3-score">Your Score (1-10):</label>
+                                    <input type="number" id="q3-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="people-leadership">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q3-notes">Notes:</label>
+                                    <textarea id="q3-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                4. Tell us about a time you had to deliver difficult feedback to a team member.
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Tests emotional intelligence and conflict resolution skills.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"I had a team member not meeting their sales targets. I met one-on-one, started with positive feedback, then clearly outlined the areas for improvement. We created a performance improvement plan together, and I offered my support to help them get back on track."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q4-score">Your Score (1-10):</label>
+                                    <input type="number" id="q4-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="people-leadership">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q4-notes">Notes:</label>
+                                    <textarea id="q4-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                5. What is the most important element of a strong company culture, especially in a remote environment?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Checks for understanding of the unique challenges of a remote-first company.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"I believe accountability and trust are the most important elements. In a remote setting, you have to trust your team to deliver. I would foster this by setting clear expectations, ensuring open communication, and celebrating our successes as a team."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q5-score">Your Score (1-10):</label>
+                                    <input type="number" id="q5-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="people-leadership">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q5-notes">Notes:</label>
+                                    <textarea id="q5-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+                
+                <!-- Section: Strategic Acumen -->
+                <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-white bg-[#003366] p-4 rounded-lg mb-6 text-center">2. Strategic Acumen</h2>
+                    <p class="text-gray-700 mb-6">These questions probe for the ability to think big picture and translate a founder's vision into a clear, long-term strategic plan.</p>
+                    <div class="space-y-6">
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                6. Your profile mentions transforming "founder-driven visions into scalable business models." Can you walk us through a specific example of this process?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Probes for concrete experience in strategic execution and ability to articulate a strategic process.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"At Idea Warehouse, the founder's vision was a one-stop solution. I translated this by developing a phased go-to-market plan for new services, defining KPIs for each phase, and building the sales funnels required to hit measurable goals."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q6-score">Your Score (1-10):</label>
+                                    <input type="number" id="q6-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="strategic-acumen">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q6-notes">Notes:</label>
+                                    <textarea id="q6-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                7. Describe a time you had to challenge or adjust a founder's core vision with data. What was the outcome?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Assesses ability to apply data-driven thinking to difficult conversations.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"A founder wanted to expand into a new country. My market analysis showed a different, less saturated market would offer a better ROI. We adjusted the plan, which led to a more profitable entry."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q7-score">Your Score (1-10):</label>
+                                    <input type="number" id="q7-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="strategic-acumen">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q7-notes">Notes:</label>
+                                    <textarea id="q7-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                8. Can you give an example of a successful strategic partnership you initiated and how you led the negotiation?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Validates negotiation skills and ability to build mutually beneficial relationships.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"I identified a key recruitment firm as a potential partner. I presented a revenue-sharing model that was attractive to them, focusing on the added value. The partnership resulted in a 30% increase in lead flow for a specific visa category."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q8-score">Your Score (1-10):</label>
+                                    <input type="number" id="q8-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="strategic-acumen">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q8-notes">Notes:</label>
+                                    <textarea id="q8-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                9. What is your approach to long-term strategic planning in a fast-paced environment where market conditions can change quickly?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Tests agility and foresight. A CBO needs to build a robust plan while remaining flexible.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"I believe in a dynamic, two-pronged approach. We set a 3-year vision, but break it down into quarterly sprints with clear, measurable goals. This allows us to make rapid, data-driven course corrections while staying aligned with the long-term objective."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q9-score">Your Score (1-10):</label>
+                                    <input type="number" id="q9-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="strategic-acumen">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q9-notes">Notes:</label>
+                                    <textarea id="q9-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                10. Tell us about a time you had to pivot a business growth strategy that wasn't working.
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Tests resilience, analytical skills, and adaptability.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"Our initial strategy for a new service was based on direct sales. After a few months, the conversion rate was too low. We pivoted to a channel partnership model, working with career counselors who would refer clients to us. This improved our conversion rates and was a more sustainable model."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q10-score">Your Score (1-10):</label>
+                                    <input type="number" id="q10-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="strategic-acumen">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q10-notes">Notes:</label>
+                                    <textarea id="q10-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- Section: Operational Execution -->
+                <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-white bg-[#003366] p-4 rounded-lg mb-6 text-center">3. Operational Execution</h2>
+                    <p class="text-gray-700 mb-6">These questions assess how the candidate would leverage hands-on experience to build scalable and efficient systems at a tech-driven company.</p>
+                    <div class="space-y-6">
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                11. Your CV highlights "Process Improvement." Can you give an example of a specific process you improved and how you measured the impact?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Seeks a concrete example of skill. A CBO needs to be an optimizer.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"At Careplus, I streamlined the new employee onboarding process, reducing the time for compliance training by 40% and cutting administrative costs. I measured this by tracking the time it took for new hires to become fully compliant and operational."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q11-score">Your Score (1-10):</label>
+                                    <input type="number" id="q11-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="operational-execution">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q11-notes">Notes:</label>
+                                    <textarea id="q11-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                12. As a CBO, you'd be responsible for driving digital transformation. What new technology would you prioritize implementing at Idea Warehouse, and why?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Checks for forward-thinking approach to technology and its role in business.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"I would prioritize a robust CRM and marketing automation platform. This would allow us to better manage the customer lifecycle, automate follow-ups, and personalize communication, all of which are essential for scaling our digital platforms."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q12-score">Your Score (1-10):</label>
+                                    <input type="number" id="q12-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="operational-execution">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q12-notes">Notes:</label>
+                                    <textarea id="q12-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                13. Tell us about a time when a critical project was falling behind schedule. What was your role in getting it back on track?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Tests problem-solving skills and leadership under pressure.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"A new service launch was delayed due to miscommunication. I organized a cross-functional meeting to redefine roles, implemented a shared project management tool, and established weekly syncs to ensure everyone was aligned. We launched a week later than planned, but with a much smoother process."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q13-score">Your Score (1-10):</label>
+                                    <input type="number" id="q13-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="operational-execution">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q13-notes">Notes:</label>
+                                    <textarea id="q13-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                14. How do you ensure operational excellence and compliance remain at the heart of all business functions?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Relevant due to healthcare background. Checks understanding of disciplined processes.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"Operational excellence starts with clear SOPs and regular audits. In my previous role, we had strict protocols. I would apply a similar rigor to our visa and consulting services, ensuring every step is documented and reviewed to maintain high standards and compliance."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q14-score">Your Score (1-10):</label>
+                                    <input type="number" id="q14-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="operational-execution">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q14-notes">Notes:</label>
+                                    <textarea id="q14-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                15. What's the difference between a system that works at our current size versus one that can scale to 5x?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Tests foresight and ability to plan for future growth.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"The difference is automation and modularity. A small system might rely on manual data entry and email. A scalable one uses a centralized database, integrates with other platforms, and can handle high volume without human intervention."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q15-score">Your Score (1-10):</label>
+                                    <input type="number" id="q15-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="operational-execution">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q15-notes">Notes:</label>
+                                    <textarea id="q15-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- Section: Financial Stewardship -->
+                <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-white bg-[#003366] p-4 rounded-lg mb-6 text-center">4. Financial Stewardship</h2>
+                    <p class="text-gray-700 mb-6">These questions evaluate financial literacy and ability to balance growth with profitability, a key responsibility of a C-level executive.</p>
+                    <div class="space-y-6">
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                16. Can you provide specific metrics to quantify your success in driving strategic growth initiatives and scalable sales funnels?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Moves beyond a description of duties to a discussion of quantifiable results, which is critical for a CBO.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"Since joining, we’ve improved our lead-to-conversion rate by 15%, which directly translated to a 20% increase in monthly recurring revenue from new clients. We also decreased our customer acquisition cost (CAC) by 10% by optimizing our inbound lead process."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q16-score">Your Score (1-10):</label>
+                                    <input type="number" id="q16-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="financial-stewardship">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q16-notes">Notes:</label>
+                                    <textarea id="q16-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                17. What is your process for identifying and validating a new revenue stream? How would you apply this to our SaaS platform?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Tests strategic foresight and understanding of market research beyond current roles.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"I would start with market research to identify gaps, then conduct a small pilot with existing clients. After proving a viable business case, we would develop a full go-to-market plan, including pricing tiers and a marketing strategy, before a full launch."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q17-score">Your Score (1-10):</label>
+                                    <input type="number" id="q17-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="financial-stewardship">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q17-notes">Notes:</label>
+                                    <textarea id="q17-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                18. How do you approach pricing strategy to ensure both profitability and market competitiveness?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">A crucial part of a CBO's job is P&L responsibility. This tests financial acumen and ability to balance growth with profit margins.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"My approach is value-based pricing, where we position our services based on the value they provide, while still considering competitor pricing and our operational costs. I would also recommend a tiered pricing model to capture different market segments."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q18-score">Your Score (1-10):</label>
+                                    <input type="number" id="q18-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="financial-stewardship">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q18-notes">Notes:</label>
+                                    <textarea id="q18-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                19. How do you measure the financial success of a new business initiative, and what metrics would you use to balance growth and profitability?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">A direct probe on financial literacy beyond sales metrics.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"I would focus on metrics like ROI, Customer Lifetime Value (LTV), and Customer Acquisition Cost (CAC), ensuring that for every dollar we spend to acquire a customer, we generate more revenue in the long term."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q19-score">Your Score (1-10):</label>
+                                    <input type="number" id="q19-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="financial-stewardship">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q19-notes">Notes:</label>
+                                    <textarea id="q19-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                        <details class="bg-gray-50 rounded-lg p-4 shadow-sm border-l-4 border-[#FF9900]">
+                            <summary class="details-summary font-semibold text-[#0074D9] cursor-pointer">
+                                <span class="float-right text-gray-500 font-normal">[Click to expand]</span>
+                                20. What is your understanding of the financial health of a scaling business, and what are the key financial levers you would focus on to optimize revenue and manage costs?
+                            </summary>
+                            <div class="mt-4 border-t pt-4">
+                                <h4 class="font-bold text-[#003366] mb-1">Why this question?</h4>
+                                <p class="text-gray-600 mb-2 text-sm">Tests high-level financial literacy and strategic thinking around a company's financial model.</p>
+                                <h4 class="font-bold text-[#003366] mb-1">Potential Answer:</h4>
+                                <p class="text-gray-600 text-sm">"Financial health is about balancing growth with sustainability. Key levers would include optimizing pricing and sales funnels for revenue, managing operational costs, and making strategic investments in areas that offer a clear return, such as technology or new talent."</p>
+                                <div class="mt-4">
+                                    <label class="block text-gray-700 font-semibold mb-2" for="q20-score">Your Score (1-10):</label>
+                                    <input type="number" id="q20-score" min="1" max="10" placeholder="1-10" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900] score-input" data-category="financial-stewardship">
+                                    <label class="block text-gray-700 font-semibold mt-4 mb-2" for="q20-notes">Notes:</label>
+                                    <textarea id="q20-notes" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+                
+                <!-- Candidate Summary Section -->
+                <section class="bg-[#F0F8FF] rounded-lg shadow-lg p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-[#003366] mb-4 text-center">Final Candidate Summary</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2" for="overall-notes">Overall Impressions:</label>
+                            <textarea id="overall-notes" rows="6" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2" for="strengths">Key Strengths:</label>
+                            <textarea id="strengths" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]" placeholder="e.g., strong operational discipline, excellent people management skills"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2" for="weaknesses">Key Areas for Development/Weaknesses:</label>
+                            <textarea id="weaknesses" rows="4" class="w-full p-2 border rounded-md focus:outline-none focus:ring focus:ring-[#FF9900]" placeholder="e.g., needs to demonstrate broader strategic planning experience, limited financial acumen"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const scoreInputs = document.querySelectorAll('.score-input');
+            const candidateSelect = document.getElementById('candidate-select');
+            const interviewerSelect = document.getElementById('interviewer-select');
+            const candidateNameEl = document.getElementById('candidate-name');
+            const linkShri = document.getElementById('link-shri');
+            const linkAdesh = document.getElementById('link-adesh');
+            const linkParul = document.getElementById('link-parul');
+
+            const weights = { 'Shri': 0.6, 'Adesh': 0.3, 'Parul': 0.1 };
+
+            // Static question-to-category map to ensure per-interviewer calculations are independent of current DOM values
+            const questionCategoryMap = (() => {
+                const map = {};
+                for (let i = 1; i <= 5; i++) map[`q${i}-score`] = 'people-leadership';
+                for (let i = 6; i <= 10; i++) map[`q${i}-score`] = 'strategic-acumen';
+                for (let i = 11; i <= 15; i++) map[`q${i}-score`] = 'operational-execution';
+                for (let i = 16; i <= 20; i++) map[`q${i}-score`] = 'financial-stewardship';
+                return map;
+            })();
+
+            function getStorage() {
+                try {
+                    return JSON.parse(localStorage.getItem('interviewData')) || {};
+                } catch (e) {
+                    return {};
+                }
+            }
+            function setStorage(data) {
+                localStorage.setItem('interviewData', JSON.stringify(data));
+            }
+
+            function getCurrentKey() {
+                return {
+                    candidate: candidateSelect.value,
+                    interviewer: interviewerSelect.value
+                };
+            }
+
+            function loadInputs() {
+                const data = getStorage();
+                const { candidate, interviewer } = getCurrentKey();
+                const scores = (((data[candidate] || {})[interviewer] || {}).scores) || {};
+                scoreInputs.forEach(input => {
+                    const saved = scores[input.id];
+                    input.value = saved !== undefined ? saved : '';
+                });
+            }
+
+            function saveInput(id, value) {
+                const data = getStorage();
+                const { candidate, interviewer } = getCurrentKey();
+                if (!data[candidate]) data[candidate] = {};
+                if (!data[candidate][interviewer]) data[candidate][interviewer] = { scores: {} };
+                data[candidate][interviewer].scores[id] = value;
+                setStorage(data);
+            }
+
+            scoreInputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    const val = input.value === '' ? '' : Math.max(1, Math.min(10, parseFloat(input.value)));
+                    if (val === '' || isNaN(val)) {
+                        saveInput(input.id, '');
+                    } else {
+                        saveInput(input.id, val);
+                    }
+                    updateScores();
+                });
+            });
+
+            candidateSelect.addEventListener('change', () => {
+                syncHeader();
+                loadInputs();
+                updateScores();
+                refreshShareLinks();
+            });
+            interviewerSelect.addEventListener('change', () => {
+                loadInputs();
+                updateScores();
+                refreshShareLinks();
+            });
+
+            function syncHeader() {
+                const label = candidateSelect.value === 'Vinit' ? 'Vinit Deshmukh' : 'Souradeep Bhattacharya';
+                candidateNameEl.textContent = label;
+                document.title = `Interview Guide: ${label}`;
+            }
+
+            function getCategoryMapFromScores(scoresObj) {
+                const categories = {
+                    'people-leadership': [],
+                    'strategic-acumen': [],
+                    'operational-execution': [],
+                    'financial-stewardship': []
+                };
+                Object.keys(scoresObj).forEach(id => {
+                    const category = questionCategoryMap[id];
+                    const score = parseFloat(scoresObj[id]);
+                    if (category && !isNaN(score) && score >= 1 && score <= 10) {
+                        categories[category].push(score);
+                    }
+                });
+                return categories;
+            }
+
+            function average(numbers) {
+                if (!numbers || numbers.length === 0) return null;
+                const sum = numbers.reduce((t, n) => t + n, 0);
+                return sum / numbers.length;
+            }
+
+            function updateScores() {
+                const data = getStorage();
+                const { candidate, interviewer } = getCurrentKey();
+
+                const currentScores = (((data[candidate] || {})[interviewer] || {}).scores) || {};
+                const categories = getCategoryMapFromScores(currentScores);
+
+                let categoryAverages = [];
+                for (const key in categories) {
+                    const avg = average(categories[key]);
+                    const text = avg === null ? '--' : avg.toFixed(1);
+                    document.getElementById(`${key}-total`).textContent = text;
+                    if (avg !== null) categoryAverages.push(avg);
+                }
+                const final = categoryAverages.length ? (average(categoryAverages)).toFixed(1) : '--';
+                document.getElementById('final-score').textContent = final;
+
+                // Compute per-interviewer finals and weighted final for current candidate
+                const perInterviewerFinals = {};
+                ['Shri', 'Adesh', 'Parul'].forEach(name => {
+                    const scores = (((data[candidate] || {})[name] || {}).scores) || {};
+                    const cats = getCategoryMapFromScores(scores);
+                    const avgs = [];
+                    for (const k in cats) {
+                        const a = average(cats[k]);
+                        if (a !== null) avgs.push(a);
+                    }
+                    perInterviewerFinals[name] = avgs.length ? average(avgs) : null;
+                });
+
+                document.getElementById('final-shri').textContent = perInterviewerFinals['Shri'] === null ? '--' : perInterviewerFinals['Shri'].toFixed(1);
+                document.getElementById('final-adesh').textContent = perInterviewerFinals['Adesh'] === null ? '--' : perInterviewerFinals['Adesh'].toFixed(1);
+                document.getElementById('final-parul').textContent = perInterviewerFinals['Parul'] === null ? '--' : perInterviewerFinals['Parul'].toFixed(1);
+
+                const weighted = ['Shri', 'Adesh', 'Parul']
+                    .filter(name => perInterviewerFinals[name] !== null)
+                    .reduce((acc, name) => acc + perInterviewerFinals[name] * weights[name], 0);
+                const weightSum = ['Shri', 'Adesh', 'Parul']
+                    .filter(name => perInterviewerFinals[name] !== null)
+                    .reduce((acc, name) => acc + weights[name], 0);
+                const weightedFinal = weightSum > 0 ? (weighted / weightSum).toFixed(1) : '--';
+                document.getElementById('weighted-final-score').textContent = weightedFinal;
+            }
+
+            // URL parameter parsing
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialCandidate = urlParams.get('candidate') || 'Souradeep'; // Default to Souradeep
+            const initialInterviewer = urlParams.get('interviewer') || 'Shri'; // Default to Shri
+            const isLocked = urlParams.get('lock') === 'true'; // Check if interviewer is locked
+
+            candidateSelect.value = initialCandidate;
+            interviewerSelect.value = initialInterviewer;
+            interviewerSelect.disabled = isLocked; // Disable if locked
+
+            function refreshShareLinks() {
+                const currentUrl = new URL(window.location.href);
+                const cand = candidateSelect.value;
+                const locked = urlParams.get('lock') || 'true';
+                linkShri.href = `${currentUrl.pathname}?candidate=${cand}&interviewer=Shri&lock=${locked}`;
+                linkAdesh.href = `${currentUrl.pathname}?candidate=${cand}&interviewer=Adesh&lock=${locked}`;
+                linkParul.href = `${currentUrl.pathname}?candidate=${cand}&interviewer=Parul&lock=${locked}`;
+            }
+            refreshShareLinks();
+
+            // Initial sync
+            syncHeader();
+            loadInputs();
+            updateScores();
+        });
+    </script>
+</body>
+</html>
